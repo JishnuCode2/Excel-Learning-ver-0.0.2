@@ -1,0 +1,202 @@
+:root {
+  --excel-green: #107c41;
+  --excel-dark-green: #0b592e;
+  --light-bg: #f3f2f1;
+  --sidebar-width: 260px;
+  --text-color: #323130;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #faf9f8;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* --- Top Bar --- */
+.top-bar {
+  background-color: var(--excel-green);
+  color: white;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.excel-logo {
+  width: 32px;
+  height: 32px;
+  background-color: white;
+  color: var(--excel-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 4px;
+  font-size: 20px;
+}
+
+.course-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* --- Main Layout Container --- */
+.main-container {
+  display: flex;
+  margin-top: 60px; /* To clear the fixed top bar */
+  height: calc(100vh - 60px);
+  width: 100%;
+}
+
+/* --- Sidebar (Left) --- */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: white;
+  border-right: 1px solid #e1dfdd;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 0 20px 15px 20px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #605e5c;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #f3f2f1;
+}
+
+.day-list {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.day-item a {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-left: 4px solid transparent;
+  border-bottom: 1px solid #0b592e;
+}
+
+.day-item a:hover {
+  background-color: var(--light-bg);
+  color: var(--excel-green);
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow-y: auto;
+
+  /* Fixed Background & Grid Pattern */
+  background-color: #f3f2f1;
+  background-image:
+    linear-gradient(to right, rgba(16, 124, 65, 0.05) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(16, 124, 65, 0.05) 2px, transparent 2px);
+  background-size: 30px 30px;
+}
+.hero-card {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 8px;
+  max-width: 700px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e1dfdd;
+}
+
+.hero-card h1 {
+  color: #201f1e;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.course-details {
+  color: #605e5c;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+/* --- Start Course Button --- */
+.btn-start {
+  display: inline-block;
+  background-color: var(--excel-green);
+  color: white;
+  padding: 14px 35px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+  box-shadow: 0 2px 4px rgba(16, 124, 65, 0.2);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-start:hover {
+  background-color: var(--excel-dark-green);
+  transform: translateY(-1px);
+}
+
+.btn-start:active {
+  transform: translateY(1px);
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    border-right: none;
+    border-bottom: 1px solid #e1dfdd;
+  }
+  .content-area {
+    padding: 20px;
+  }
+  .hero-card {
+    padding: 30px 20px;
+  }
+}

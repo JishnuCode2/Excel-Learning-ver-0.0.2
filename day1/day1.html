@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Excel Basics - Day 1</title>
+    <link rel="stylesheet" href="days.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="logo-container">
+        <div class="excel-logo">X</div>
+        <span class="course-title">Excel Basics - Day 1</span>
+      </div>
+      <a href="/excelLearn/index.html" class="btn-back" onclick="increment()"
+        >← Go back</a
+      >
+    </header>
+
+    <div class="main-container">
+      <div class="dashboard-controls">
+        <div class="counter-badge">
+          Activities Completed: <span id="activities-count">0</span> / 2
+        </div>
+
+        <div class="tab-button-container">
+          <button
+            class="tab-btn"
+            id="first-task"
+            onclick="switchInstruction(1, this)"
+          >
+            Task 1: Watch Video
+          </button>
+          <button class="tab-btn" onclick="switchInstruction(2, this)">
+            Task 2: Data Cleanup
+          </button>
+        </div>
+      </div>
+
+      <main class="instruction-card">
+        <div class="instruction-content">
+          <h2 id="instruction-title">Select</h2>
+          <p id="instruction-desc" class="instruction-text">Activity</p>
+        </div>
+
+        <div class="action-container">
+          <button class="btn-complete" id="cbt" onclick="incrementCounter()">
+            Activity Complete
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

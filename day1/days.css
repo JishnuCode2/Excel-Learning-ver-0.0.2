@@ -1,0 +1,224 @@
+:root {
+  --excel-green: #107c41;
+  --excel-dark-green: #0b592e;
+  --light-bg: #f3f2f1;
+  --text-color: #323130;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f3f2f1;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: auto;
+}
+
+/* --- Top Bar --- */
+.top-bar {
+  background-color: var(--excel-green);
+  color: white;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.excel-logo {
+  width: 32px;
+  height: 32px;
+  background-color: white;
+  color: var(--excel-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 4px;
+  font-size: 20px;
+}
+
+.course-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.btn-back {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: white;
+}
+
+/* --- Main Layout Container --- */
+.main-container {
+  margin-top: 60px;
+  height: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  /* Subtly repeating the faint grid template from the landing background */
+  background-image:
+    linear-gradient(to right, rgba(16, 124, 65, 0.03) 2px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 124, 65, 0.03) 2px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* --- Interface Elements Block --- */
+.dashboard-controls {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.counter-badge {
+  background-color: white;
+  border: 1px solid #e1dfdd;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #201f1e;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.counter-badge span {
+  color: var(--excel-green);
+  font-weight: 700;
+}
+
+.tab-button-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.tab-btn {
+  background-color: white;
+  border: 1px solid #d2d0ce;
+  color: var(--text-color);
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.tab-btn:hover {
+  background-color: #faf9f8;
+  border-color: #a19f9d;
+}
+
+.tab-btn.active {
+  background-color: var(--excel-green);
+  color: white;
+  border-color: var(--excel-green);
+}
+
+.tab-btn.finished {
+  background-color: grey;
+  color: black;
+  border-color: var(--excel-green);
+}
+
+.instruction-card {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  max-width: 800px;
+  width: 100%;
+  height: auto;
+  min-height: 250px;
+  overflow: visible;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e1dfdd;
+  margin-bottom: 40px;
+}
+
+.instruction-content h2 {
+  font-size: 1.6rem;
+  color: #201f1e;
+  margin-bottom: 15px;
+}
+
+.instruction-text {
+  color: #605e5c;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* --- Activity Complete Button --- */
+.action-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.btn-complete {
+  background-color: var(--excel-green);
+  color: white;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+  box-shadow: 0 2px 4px rgba(16, 124, 65, 0.2);
+}
+
+.btn-complete:hover {
+  background-color: var(--excel-dark-green);
+}
+
+.btn-complete:active {
+  transform: scale(0.98);
+}
+
+.btn-complete.empty {
+  display: none;
+}
