@@ -16,11 +16,11 @@ if (!localStorage.getItem(FIRST_TIME_FLAG)) {
   localStorage.setItem(FIRST_TIME_FLAG, true);
 }
 
-// if (Number(f) == 1) {
+ // if (Number(f) == 1) {
 //   localStorage.clear();
 //   f = 0;
 // } else {
-//   btn.textContent = "Continue";
+   btn.textContent = "Continue";
 // }
 
 function travel() {
